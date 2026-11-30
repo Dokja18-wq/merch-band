@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <rect width="600" height="720" fill="#F4F4F5"/>
+  <!-- Hoodie silhouette -->
+  <path d="M225 140 C245 100 355 100 375 140 L435 170 L505 295 L445 335 L410 270 L410 560 L190 560 L190 270 L155 335 L95 295 L165 170 Z" fill="#27272A" stroke="#18181B" stroke-width="4"/>
+  <!-- Hood -->
+  <path d="M225 140 C260 190 340 190 375 140 C350 115 250 115 225 140 Z" fill="#18181B"/>
+  <!-- Kangaroo pocket -->
+  <path d="M225 435 L375 435 L395 520 L205 520 Z" fill="#1F1F23" stroke="#3F3F46" stroke-width="2"/>
+  <!-- Graphic -->
+  <circle cx="300" cy="300" r="54" stroke="#FAFAFA" stroke-width="3" stroke-dasharray="8 4"/>
+  <text x="300" y="295" text-anchor="middle" fill="#FAFAFA" font-family="Arial Black, sans-serif" font-size="18" letter-spacing="2">VELVET</text>
+  <text x="300" y="318" text-anchor="middle" fill="#F59E0B" font-family="Arial Black, sans-serif" font-size="18" letter-spacing="4">RIOT</text>
+</svg>

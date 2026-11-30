@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <rect width="600" height="720" fill="#F4F4F5"/>
+  <!-- Keyring -->
+  <circle cx="300" cy="215" r="38" stroke="#52525B" stroke-width="10" fill="none"/>
+  <rect x="292" y="248" width="16" height="36" rx="4" fill="#71717A"/>
+  <!-- Guitar Pick Tag -->
+  <path d="M210 315 C210 275 390 275 390 315 C390 405 325 505 300 505 C275 505 210 405 210 315 Z" fill="#18181B" stroke="#EF4444" stroke-width="5"/>
+  <text x="300" y="365" text-anchor="middle" fill="#FAFAFA" font-family="Arial Black, sans-serif" font-size="22" letter-spacing="2">ECHOES</text>
+  <text x="300" y="395" text-anchor="middle" fill="#A1A1AA" font-family="monospace" font-size="12">ACRYLIC KEYCHAIN</text>
+</svg>

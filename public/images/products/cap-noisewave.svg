@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <rect width="600" height="720" fill="#F4F4F5"/>
+  <!-- Cap dome -->
+  <path d="M165 370 C165 245 230 195 305 195 C385 195 445 245 445 370 Z" fill="#18181B"/>
+  <path d="M305 195 L305 370" stroke="#27272A" stroke-width="3"/>
+  <!-- Cap visor -->
+  <path d="M165 365 C245 345 375 345 475 395 C445 425 270 420 165 385 Z" fill="#09090B"/>
+  <!-- Button -->
+  <circle cx="305" cy="192" r="8" fill="#27272A"/>
+  <!-- Embroidery -->
+  <text x="275" y="305" text-anchor="middle" fill="#FAFAFA" font-family="Arial Black, sans-serif" font-size="24" letter-spacing="3">NW</text>
+  <rect x="250" y="315" width="50" height="3" fill="#EF4444"/>
+</svg>

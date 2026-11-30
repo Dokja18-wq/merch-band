@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <rect width="600" height="720" fill="#F4F4F5"/>
+  <!-- Sling strap -->
+  <path d="M130 230 L215 310 M470 230 L385 310" stroke="#27272A" stroke-width="14" stroke-linecap="round"/>
+  <!-- Sling Bag Body -->
+  <rect x="190" y="275" width="220" height="260" rx="22" fill="#18181B"/>
+  <rect x="210" y="340" width="180" height="145" rx="12" fill="#27272A" stroke="#3F3F46" stroke-width="2"/>
+  <!-- Zipper -->
+  <line x1="215" y1="320" x2="385" y2="320" stroke="#71717A" stroke-width="4" stroke-dasharray="6 4"/>
+  <text x="300" y="420" text-anchor="middle" fill="#FAFAFA" font-family="Arial Black, sans-serif" font-size="16" letter-spacing="3">VELVET RIOT</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <rect width="600" height="720" fill="#F4F4F5"/>
+  <!-- Wristband -->
+  <ellipse cx="300" cy="360" rx="145" ry="65" fill="#18181B" stroke="#27272A" stroke-width="4"/>
+  <ellipse cx="300" cy="340" rx="145" ry="52" fill="#27272A"/>
+  <ellipse cx="300" cy="335" rx="115" ry="34" fill="#F4F4F5"/>
+  <text x="300" y="405" text-anchor="middle" fill="#FAFAFA" font-family="Arial Black, sans-serif" font-size="15" letter-spacing="3">STATIC PULSE TOUR</text>
+</svg>
