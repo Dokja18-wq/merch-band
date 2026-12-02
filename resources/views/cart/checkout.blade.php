@@ -71,7 +71,7 @@
 
         {{-- Order Summary --}}
         <div>
-            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 sticky top-24">
+            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 lg:sticky lg:top-24">
                 <h2 class="font-bold text-lg mb-5">Pesanan Kamu</h2>
                 <div class="space-y-3 mb-5">
                     @foreach($cart as $item)

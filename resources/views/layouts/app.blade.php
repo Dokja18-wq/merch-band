@@ -20,18 +20,23 @@
         ::-webkit-scrollbar-thumb { background: #3F3F46; border-radius: 3px; }
     </style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen flex flex-col">
+<body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen flex flex-col overflow-x-hidden">
 
 {{-- NAVBAR --}}
 <nav class="sticky top-0 z-50 nav-blur bg-zinc-950/80 border-b border-zinc-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-16">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 gap-2">
 
-            {{-- Logo --}}
-            <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                <img src="{{ asset('images/tamagh-logo.jpg') }}" alt="TAMAGH Logo" class="w-9 h-9 rounded-lg object-cover border border-zinc-700 group-hover:border-red-500 transition-colors">
-                <span class="font-brand font-bold text-lg tracking-wide">TAMAGH<span class="text-red-500">.</span></span>
-            </a>
+            {{-- Left: Mobile Menu Button + Logo --}}
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <button type="button" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" aria-label="Menu" class="md:hidden p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <a href="{{ route('home') }}" class="flex items-center gap-2 sm:gap-3 group flex-shrink-0">
+                    <img src="{{ asset('images/tamagh-logo.jpg') }}" alt="TAMAGH Logo" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg object-cover border border-zinc-700 group-hover:border-red-500 transition-colors flex-shrink-0">
+                    <span class="font-brand font-bold text-sm sm:text-lg tracking-wide whitespace-nowrap">TAMAGH<span class="text-red-500">.</span></span>
+                </a>
+            </div>
 
             {{-- Desktop Nav --}}
             <div class="hidden md:flex items-center gap-8">
@@ -43,10 +48,10 @@
             </div>
 
             {{-- Right Side --}}
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
                 {{-- Pesanan Saya --}}
-                <a href="{{ route('orders.my') }}" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 transition-all" title="Pesanan Saya">
-                    <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                <a href="{{ route('orders.my') }}" class="flex items-center gap-1.5 p-2 sm:px-3 sm:py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 transition-all" title="Pesanan Saya">
+                    <svg class="w-5 h-5 sm:w-4 sm:h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                     <span class="hidden sm:inline">Pesanan Saya</span>
                 </a>
 
@@ -62,7 +67,7 @@
                 {{-- Auth --}}
                 @auth
                     <div class="relative group">
-                        <button class="flex items-center gap-2 px-3 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 transition-colors text-sm font-medium">
+                        <button class="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 transition-colors text-sm font-medium">
                             <div class="w-6 h-6 bg-red-600 rounded-full flex items-center justify-center text-xs font-bold">{{ substr(auth()->user()->name,0,1) }}</div>
                             <span class="hidden sm:block max-w-24 truncate">{{ auth()->user()->name }}</span>
                             <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -85,17 +90,27 @@
                         </div>
                     </div>
                 @else
-                    <a href="{{ route('login') }}" class="px-4 py-2 text-sm font-semibold text-zinc-300 hover:text-white border border-zinc-700 hover:border-zinc-500 rounded-lg transition-all">Masuk</a>
-                    <a href="{{ route('register') }}" class="px-4 py-2 text-sm font-semibold bg-red-600 hover:bg-red-500 text-white rounded-lg transition-all">Daftar</a>
+                    <a href="{{ route('login') }}" class="px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-zinc-300 hover:text-white border border-zinc-700 hover:border-zinc-500 rounded-lg transition-all">Masuk</a>
+                    <a href="{{ route('register') }}" class="px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold bg-red-600 hover:bg-red-500 text-white rounded-lg transition-all">Daftar</a>
                 @endauth
             </div>
         </div>
+    </div>
+
+    {{-- Mobile Nav Drawer --}}
+    <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-800 bg-zinc-950/95 px-4 py-3 space-y-1">
+        <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800">Toko</a>
+        <a href="{{ route('home') }}?category=baju#products" class="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800">Baju</a>
+        <a href="{{ route('home') }}?category=aksesoris#products" class="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800">Aksesoris</a>
+        <a href="{{ route('home') }}?category=topi#products" class="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800">Topi</a>
+        <a href="{{ route('home') }}?category=tas#products" class="block px-3 py-2 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800">Tas</a>
+        <a href="{{ route('orders.my') }}" class="block px-3 py-2 rounded-lg text-sm font-medium text-red-400 hover:text-red-300 hover:bg-zinc-800">Pesanan Saya</a>
     </div>
 </nav>
 
 {{-- Flash Messages --}}
 @if(session('success') || session('error'))
-<div id="flash-msg" class="fixed top-20 right-4 z-50 max-w-sm w-full">
+<div id="flash-msg" class="fixed top-20 left-4 right-4 sm:left-auto sm:right-4 z-50 sm:max-w-sm sm:w-full">
     @if(session('success'))
         <div class="flex items-start gap-3 bg-zinc-900 border border-green-700/50 text-green-400 px-4 py-3 rounded-xl shadow-2xl">
             <svg class="w-5 h-5 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>

@@ -16,8 +16,8 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
 
         {{-- Product Preview --}}
-        <div class="sticky top-24">
-            <div class="relative bg-zinc-900 rounded-3xl overflow-hidden border border-zinc-800 aspect-square flex items-center justify-center p-6 group">
+        <div class="lg:sticky lg:top-24">
+            <div class="relative bg-zinc-900 rounded-3xl overflow-hidden border border-zinc-800 aspect-square flex items-center justify-center p-4 sm:p-6 group">
                 <div id="product-slider" class="w-full h-full relative overflow-hidden flex items-center justify-center">
                     @foreach($product->all_images as $idx => $img)
                     <div class="product-slide w-full h-full {{ $idx === 0 ? 'block' : 'hidden' }} flex items-center justify-center transition-all duration-300">
@@ -28,10 +28,10 @@
 
                 @if(count($product->all_images) > 1)
                 {{-- Navigasi Tombol Geser --}}
-                <button type="button" onclick="changeSlide(-1)" aria-label="Foto Sebelumnya" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-zinc-950/70 hover:bg-red-600 text-white border border-zinc-700/60 flex items-center justify-center transition-all opacity-0 group-hover:opacity-100">
+                <button type="button" onclick="changeSlide(-1)" aria-label="Foto Sebelumnya" class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-zinc-950/75 hover:bg-red-600 text-white border border-zinc-700/60 flex items-center justify-center transition-all opacity-80 lg:opacity-0 lg:group-hover:opacity-100">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                 </button>
-                <button type="button" onclick="changeSlide(1)" aria-label="Foto Selanjutnya" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-zinc-950/70 hover:bg-red-600 text-white border border-zinc-700/60 flex items-center justify-center transition-all opacity-0 group-hover:opacity-100">
+                <button type="button" onclick="changeSlide(1)" aria-label="Foto Selanjutnya" class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-zinc-950/75 hover:bg-red-600 text-white border border-zinc-700/60 flex items-center justify-center transition-all opacity-80 lg:opacity-0 lg:group-hover:opacity-100">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </button>
 

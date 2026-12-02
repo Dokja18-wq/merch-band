@@ -13,10 +13,13 @@
 </head>
 <body class="bg-zinc-950 text-zinc-100 antialiased">
 
-<div class="flex h-screen overflow-hidden">
+<div class="flex h-screen overflow-hidden relative">
+
+    {{-- Mobile Sidebar Overlay --}}
+    <div id="admin-overlay" onclick="toggleAdminSidebar()" class="fixed inset-0 bg-black/70 z-40 hidden md:hidden"></div>
 
     {{-- Sidebar --}}
-    <aside class="w-64 bg-zinc-900 border-r border-zinc-800 flex flex-col flex-shrink-0">
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-zinc-900 border-r border-zinc-800 flex flex-col flex-shrink-0 transform -translate-x-full md:translate-x-0 md:static transition-transform duration-200">
         <div class="p-5 border-b border-zinc-800">
             <a href="{{ route('home') }}" class="flex items-center gap-3 group">
                 <img src="{{ asset('images/tamagh-logo.jpg') }}" alt="TAMAGH Logo" class="w-9 h-9 rounded-lg object-cover border border-zinc-700">
@@ -81,13 +84,24 @@
     {{-- Content --}}
     <div class="flex-1 flex flex-col overflow-hidden">
         {{-- Top bar --}}
-        <header class="h-16 border-b border-zinc-800 bg-zinc-900/50 flex items-center px-6 justify-between flex-shrink-0">
-            <h1 class="font-semibold text-zinc-100">@yield('title', 'Dashboard')</h1>
-            <div class="flex items-center gap-2 text-sm text-zinc-500">
+        <header class="h-16 border-b border-zinc-800 bg-zinc-900/50 flex items-center px-4 sm:px-6 justify-between flex-shrink-0 gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <button type="button" onclick="toggleAdminSidebar()" aria-label="Menu Admin" class="md:hidden p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <h1 class="font-semibold text-zinc-100 truncate">@yield('title', 'Dashboard')</h1>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 text-sm text-zinc-500 flex-shrink-0">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 {{ now()->locale('id')->isoFormat('dddd, D MMMM YYYY') }}
             </div>
         </header>
+        <script>
+            function toggleAdminSidebar() {
+                document.getElementById('admin-sidebar').classList.toggle('-translate-x-full');
+                document.getElementById('admin-overlay').classList.toggle('hidden');
+            }
+        </script>
 
         {{-- Flash --}}
         @if(session('success') || session('error'))
