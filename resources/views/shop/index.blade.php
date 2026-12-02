@@ -29,7 +29,7 @@
                 </div>
             </div>
 
-            {{-- Kanan: 1 Produk Unggulan Berganti-ganti --}}
+            {{-- Kanan: 1 Produk Unggulan --}}
             @if($featured->count())
             <div class="lg:col-span-5">
                 <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 shadow-2xl">
